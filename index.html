@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Year of the Horse | Writing My Fortune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/runner.css" />
+</head>
+<body>
+  <!-- HUD -->
+  <header class="hud">
+    <div class="hud-cell"><span class="hud-label">PLAYER</span><span id="hud-player">DREEZY</span></div>
+    <div class="hud-cell"><span class="hud-label">WORLD</span><span id="hud-world">1</span></div>
+    <div class="hud-cell"><span class="hud-label">YEAR</span><span id="hud-year">2025</span></div>
+    <div class="hud-cell hud-buttons">
+      <button class="pbtn small" id="btn-tiger" title="Player stats">虎 STATS</button>
+      <button class="pbtn small" id="btn-scroll" title="Read every level as one page">📜 READ ALL</button>
+    </div>
+  </header>
+
+  <!-- SIDE-SCROLLING WORLD -->
+  <main class="world" id="world">
+    <div class="sky"><div class="sun"></div></div>
+    <div class="layer" id="layer-far"></div>
+    <div class="layer" id="layer-mid"></div>
+    <div class="track" id="track">
+      <canvas id="hero" class="hero" width="84" height="92" aria-hidden="true"></canvas>
+    </div>
+    <p class="map-hint">CLICK / TAP or press → · stomp it or head-bump the box to reveal each year · ← back</p>
+    <div class="pad">
+      <button class="pbtn pad-btn" id="btn-left" aria-label="Back">◀ BACK</button>
+      <button class="pbtn pad-btn" id="btn-right" aria-label="Jump">JUMP ▶</button>
+    </div>
+  </main>
+
+  <!-- TITLE SCREEN -->
+  <section class="screen title-screen" id="title-screen">
+    <div class="title-box">
+      <p class="eyebrow">i.c.stars C60 · THE YEAR OF THE FIRE HORSE</p>
+      <h1>THE YEAR<br />OF THE HORSE</h1>
+      <p class="subtitle">WORLD 2025 – 2054</p>
+      <canvas id="title-hero" width="126" height="138" aria-hidden="true"></canvas>
+      <p class="intro">This is not a prediction. It's a declaration.<br />10 levels. 10 fortunes. 1 player.<br />→ stomp it or bump the box · every hit reveals a year</p>
+      <button class="pbtn start" id="btn-start">▶ PRESS START</button>
+      <p class="player-line">PLAYER 1: <span id="title-name"></span> · CLASS: EARTH TIGER 虎</p>
+    </div>
+  </section>
+
+  <!-- LEVEL MODAL -->
+  <div class="modal" id="level-modal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-label="Level">
+      <button class="close" data-close aria-label="Close">✕</button>
+      <div class="dialog-body" id="level-body"></div>
+      <div class="dialog-nav">
+        <button class="pbtn" id="level-prev">◀ PREV</button>
+        <span id="level-count"></span>
+        <button class="pbtn small" id="level-style" title="Switch picture style">🖼</button>
+        <button class="pbtn" id="level-next">NEXT ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIGER / STATS MODAL -->
+  <div class="modal" id="tiger-modal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-label="Player stats">
+      <button class="close" data-close aria-label="Close">✕</button>
+      <div class="dialog-body" id="tiger-body"></div>
+    </div>
+  </div>
+
+  <!-- READ ALL MODAL -->
+  <div class="modal" id="scroll-modal" hidden>
+    <div class="dialog wide" role="dialog" aria-modal="true" aria-label="All levels">
+      <button class="close" data-close aria-label="Close">✕</button>
+      <div class="dialog-body" id="scroll-body"></div>
+    </div>
+  </div>
+
+  <!-- GAME CLEAR -->
+  <section class="screen clear-screen" id="clear-screen" hidden>
+    <div class="title-box">
+      <h1 class="blink-slow">GAME CLEAR</h1>
+      <p class="subtitle">A FORTUNE TO MYSELF</p>
+      <div class="scroll-paper big" id="closing-fortune"></div>
+      <h3 class="credits-title">SPECIAL THANKS</h3>
+      <ul id="corner-list" class="credits"></ul>
+      <p class="player-line">Built by <span id="footer-name"></span> · <span id="footer-cohort"></span> · 2026</p>
+      <button class="pbtn start" id="btn-again">↺ BACK TO MAP</button>
+    </div>
+  </section>
+
+  <script src="data/years.js"></script>
+  <script src="js/runner.js"></script>
+</body>
+</html>
